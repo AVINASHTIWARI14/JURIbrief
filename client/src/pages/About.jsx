@@ -1,7 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTokens } from "../App";
-import { useAuth } from "../context/AuthContext";
 
 const advantages = [
   {
@@ -44,8 +42,6 @@ function useReveal() {
 
 export default function About() {
   const tk = useTokens();
-  const navigate = useNavigate();
-  const { user } = useAuth();
   useReveal();
 
   return (
@@ -255,70 +251,56 @@ export default function About() {
               background:`linear-gradient(90deg, transparent, ${tk.gold}, transparent)`,
             }}/>
 
-            {/* Feature cards */}
-            <div className="sr d2 feature-grid" style={{
+            {/* About content — typography on the page, without separate cards */}
+            <div className="sr d2" style={{
               width:"100%",
-              display:"grid",
-              gridTemplateColumns:"repeat(3, 190px)",
-              justifyContent:"center",
-              gap:"1.5rem",
-            }}>
-              {advantages.map((a)=>(
-                <div key={a.label} className="feature-card-wrap">
-                  <div className="feature-card-tracker" aria-label={`Reveal details about ${a.value}`} />
-
-                  <div className="feature-card">
-                    <div className="feature-card-title">
-                      {a.value}
-                    </div>
-
-                    <div className="feature-card-info">
-                      <h3>{a.label}</h3>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Core Features */}
-            <div className="sr d3" style={{
-              width:"100%",
-              background:tk.surface,
-              backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)",
-              border:`1px solid ${tk.surfaceBorder}`,
-              borderRadius:"20px",
-              overflow:"hidden",
-              boxShadow: tk.isDark
-                ? "0 32px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,100,.06)"
-                : "0 12px 48px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.9)",
+              display:"flex",
+              flexDirection:"column",
+              gap:"2.5rem",
               textAlign:"left",
             }}>
               <div style={{
-                padding:"2.25rem 2rem",
-                display:"flex",
-                flexDirection:"column",
-                gap:"1.25rem",
+                display:"grid",
+                gridTemplateColumns:"repeat(3, minmax(0, 1fr))",
+                gap:"1.5rem",
               }}>
-                <div style={{ display:"flex", alignItems:"center", gap:"0.625rem" }}>
-                  <span style={{ width:"4px", height:"26px", borderRadius:"999px", background:tk.gold, display:"block" }}/>
-                  <h2 style={{
-                    fontFamily:"'DM Serif Display', Georgia, serif",
-                    fontSize:"1.45rem", fontWeight:700, color:tk.textPrimary, margin:0,
-                  }}>More Tools, One Workspace</h2>
-                </div>
+                {advantages.map((a)=>(
+                  <div key={a.label} style={{ minWidth:0 }}>
+                    <h2 style={{
+                      fontFamily:"'DM Serif Display', Georgia, serif",
+                      fontSize:"1.2rem",
+                      lineHeight:1.3,
+                      color:tk.textPrimary,
+                      margin:"0 0 0.55rem",
+                    }}>{a.label}</h2>
+                    <p style={{
+                      fontFamily:"'Roboto Serif', Georgia, serif",
+                      fontSize:"0.92rem",
+                      lineHeight:1.7,
+                      color:tk.textSecondary,
+                      margin:0,
+                    }}>{a.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <section style={{ display:"flex", flexDirection:"column", gap:"1.15rem" }}>
+                <h2 style={{
+                  fontFamily:"'DM Serif Display', Georgia, serif",
+                  fontSize:"1.65rem",
+                  color:tk.textPrimary,
+                  margin:0,
+                }}>More Tools, One Workspace</h2>
                 <p style={{
                   fontFamily:"'Roboto Serif', Georgia, serif",
-                  fontSize:"1.05rem", color:tk.textSecondary, fontWeight:500,
-                  lineHeight:1.75, margin:0,
+                  fontSize:"1rem",
+                  lineHeight:1.8,
+                  color:tk.textSecondary,
+                  margin:0,
                 }}>
                   JURIbrief helps you review legal documents, understand important terms, and prepare drafts from one workspace.
                 </p>
-                <div style={{
-                  display:"flex",
-                  flexDirection:"column",
-                  gap:"1rem",
-                  marginTop:"0.25rem",
-                }}>
+                <div style={{ display:"flex", flexDirection:"column", gap:"0.85rem" }}>
                   {[
                     { title:"Document Analysis", desc:"Get a clear summary of a document and explanations of its key clauses." },
                     { title:"Risk Detection", desc:"Review clauses, obligations, deadlines, and terms that may deserve closer attention." },
@@ -332,65 +314,61 @@ export default function About() {
                       gridTemplateColumns:"minmax(145px, 0.8fr) 2fr",
                       gap:"0.75rem 1.25rem",
                       alignItems:"start",
-                      paddingBottom:"0.85rem",
-                      borderBottom:`1px solid ${tk.surfaceBorder}`,
                     }}>
                       <h3 style={{
-                        fontFamily:"'Roboto Serif', Georgia, serif", fontSize:"0.95rem",
-                        fontWeight:700, color:tk.textPrimary, margin:0,
+                        fontFamily:"'Roboto Serif', Georgia, serif",
+                        fontSize:"0.95rem",
+                        fontWeight:700,
+                        color:tk.textPrimary,
+                        margin:0,
                       }}>{item.title}</h3>
                       <p style={{
-                        fontFamily:"'Roboto Serif', Georgia, serif", fontSize:"0.9rem",
-                        lineHeight:1.55, color:tk.textSecondary, margin:0,
+                        fontFamily:"'Roboto Serif', Georgia, serif",
+                        fontSize:"0.9rem",
+                        lineHeight:1.65,
+                        color:tk.textSecondary,
+                        margin:0,
                       }}>{item.desc}</p>
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </section>
 
-            {/* Know Your Rights */}
-            <div className="sr d3" style={{
-              width:"100%", padding:"1.75rem 2rem", boxSizing:"border-box",
-              background:tk.surface, border:`1px solid ${tk.surfaceBorder}`,
-              borderRadius:"20px", textAlign:"left",
-              boxShadow:tk.isDark ? "0 18px 48px rgba(0,0,0,.3)" : "0 10px 36px rgba(0,0,0,.05)",
-            }}>
-              <div style={{ display:"flex", alignItems:"center", gap:"0.625rem", marginBottom:"0.9rem" }}>
-                <span style={{ width:"4px", height:"26px", borderRadius:"999px", background:tk.gold, display:"block" }}/>
+              <section style={{ display:"flex", flexDirection:"column", gap:"0.65rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
-                  fontSize:"1.45rem", fontWeight:700, color:tk.textPrimary, margin:0,
+                  fontSize:"1.65rem",
+                  color:tk.textPrimary,
+                  margin:0,
                 }}>Know Your Rights</h2>
-              </div>
-              <p style={{
-                fontFamily:"'Roboto Serif', Georgia, serif", fontSize:"1rem",
-                lineHeight:1.75, color:tk.textSecondary, margin:0,
-              }}>
-                Use JURIbrief to help identify the rights, responsibilities, restrictions, costs, deadlines, and other terms described in your document. Check the original wording and the rules that apply to your situation before making decisions.
-              </p>
-            </div>
+                <p style={{
+                  fontFamily:"'Roboto Serif', Georgia, serif",
+                  fontSize:"1rem",
+                  lineHeight:1.8,
+                  color:tk.textSecondary,
+                  margin:0,
+                }}>
+                  Use JURIbrief to help identify the rights, responsibilities, restrictions, costs, deadlines, and other terms described in your document. Check the original wording and the rules that apply to your situation before making decisions.
+                </p>
+              </section>
 
-            {/* Responsible AI Use */}
-            <div className="sr d3" style={{
-              width:"100%", padding:"1.75rem 2rem", boxSizing:"border-box",
-              background:tk.surface, border:`1px solid ${tk.surfaceBorder}`,
-              borderRadius:"20px", textAlign:"left",
-              boxShadow:tk.isDark ? "0 18px 48px rgba(0,0,0,.3)" : "0 10px 36px rgba(0,0,0,.05)",
-            }}>
-              <div style={{ display:"flex", alignItems:"center", gap:"0.625rem", marginBottom:"0.9rem" }}>
-                <span style={{ width:"4px", height:"26px", borderRadius:"999px", background:tk.gold, display:"block" }}/>
+              <section style={{ display:"flex", flexDirection:"column", gap:"0.65rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
-                  fontSize:"1.45rem", fontWeight:700, color:tk.textPrimary, margin:0,
+                  fontSize:"1.65rem",
+                  color:tk.textPrimary,
+                  margin:0,
                 }}>Responsible AI Use</h2>
-              </div>
-              <p style={{
-                fontFamily:"'Roboto Serif', Georgia, serif", fontSize:"1rem",
-                lineHeight:1.75, color:tk.textSecondary, margin:0,
-              }}>
-                JURIbrief provides AI-generated information to support your understanding of legal documents. Results may be incomplete or inaccurate and are not a substitute for advice from a qualified legal professional. Verify important details before acting.
-              </p>
+                <p style={{
+                  fontFamily:"'Roboto Serif', Georgia, serif",
+                  fontSize:"1rem",
+                  lineHeight:1.8,
+                  color:tk.textSecondary,
+                  margin:0,
+                }}>
+                  JURIbrief provides AI-generated information to support your understanding of legal documents. Results may be incomplete or inaccurate and are not a substitute for advice from a qualified legal professional. Verify important details before acting.
+                </p>
+              </section>
             </div>
 
             {/* How to Use */}
