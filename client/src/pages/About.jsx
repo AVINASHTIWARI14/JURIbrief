@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTokens } from "../App";
 
 const advantages = [
@@ -41,12 +41,14 @@ function useReveal() {
 }
 
 export default function About() {
+  const [showTutorial, setShowTutorial] = useState(false);
   const tk = useTokens();
   useReveal();
 
   return (
     <>
       <style>{`
+        @keyframes tutorialExpand { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
         .sr { opacity:0; transform:translateY(30px);
           transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
         .sr.sr-on { opacity:1; transform:translateY(0); }
@@ -358,21 +360,55 @@ export default function About() {
               borderRadius:0,
               background:"transparent",
               boxShadow:"none",
+              textAlign:"center",
             }}>
-              <video
-                src="/videos/how-to-use.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                style={{
-                  display:"block",
+              {!showTutorial ? (
+                <span
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setShowTutorial(true)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setShowTutorial(true);
+                    }
+                  }}
+                  style={{
+                    display:"inline-block",
+                    cursor:"pointer",
+                    color:tk.textPrimary,
+                    fontFamily:"'Roboto Serif', Georgia, serif",
+                    fontSize:"1rem",
+                    textDecoration:"underline",
+                    textUnderlineOffset:"5px",
+                    textDecorationColor:"rgba(193,163,98,.75)",
+                    transition:"color .25s ease, opacity .25s ease",
+                  }}
+                >
+                  How to Use?
+                </span>
+              ) : (
+                <div style={{
                   width:"100%",
-                  maxHeight:"min(72vh, 680px)",
-                  borderRadius:"12px",
-                  background:"#000",
-                  objectFit:"contain",
-                }}
-              />
+                  animation:"tutorialExpand .65s cubic-bezier(.22,1,.36,1) both",
+                }}>
+                  <video
+                    src="/videos/how-to-use.mp4"
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    style={{
+                      display:"block",
+                      width:"100%",
+                      maxHeight:"min(72vh, 680px)",
+                      borderRadius:"12px",
+                      background:"#000",
+                      objectFit:"contain",
+                    }}
+                  />
+                </div>
+              )}
             </aside>
           </div>
         </section>
