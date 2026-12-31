@@ -45,6 +45,12 @@ export default function Home() {
         @keyframes capabilityFade { 0%,4% { opacity:0; transform:translateY(8px); } 8%,21% { opacity:1; transform:translateY(0); } 25%,100% { opacity:0; transform:translateY(-8px); } }
 
 
+        @keyframes heroButtonColor {
+          0% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); }
+          50% { background-position: 100% 50%; box-shadow: 0 7px 24px rgba(201,145,45,.38); }
+          100% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); }
+        }
+
         .hero-get-started {
           width: 9em;
           height: 3em;
@@ -56,14 +62,20 @@ export default function Home() {
           position: relative;
           overflow: hidden;
           z-index: 1;
-          background: ${tk.gold};
-          color: ${tk.isDark ? "#fff" : "#000"};
-          box-shadow: none;
+          background: linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b);
+          background-size: 300% 300%;
+          color: #211a0b;
+          box-shadow: 0 5px 18px rgba(201,168,76,.20);
+          animation: heroButtonColor 4s ease-in-out infinite;
           transition: transform .2s ease, filter .2s ease;
         }
 
         .hero-get-started:hover {
-          filter: brightness(0.95);
+          filter: brightness(1.08) saturate(1.12);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-get-started { animation: none; background-position: 50% 50%; }
         }
         .cards .card:hover {
   transform: scale(1.08);
