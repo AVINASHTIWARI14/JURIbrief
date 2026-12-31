@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTokens } from "../App";
 
 const advantages = [
@@ -41,14 +41,12 @@ function useReveal() {
 }
 
 export default function About() {
-  const [showTutorial, setShowTutorial] = useState(false);
   const tk = useTokens();
   useReveal();
 
   return (
     <>
       <style>{`
-        @keyframes tutorialExpand { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
         @keyframes aboutHowToShimmer {
           0% { background-position:0% 50%; }
           50% { background-position:100% 50%; }
@@ -398,43 +396,14 @@ export default function About() {
               boxShadow:"none",
               textAlign:"center",
             }}>
-              {!showTutorial ? (
-                <span
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setShowTutorial(true)}
-                  onKeyDown={event => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      setShowTutorial(true);
-                    }
-                  }}
-                  className="about-how-to-link"
-                >
-                  How to Use?
-                </span>
-              ) : (
-                <div style={{
-                  width:"100%",
-                  animation:"tutorialExpand .65s cubic-bezier(.22,1,.36,1) both",
-                }}>
-                  <video
-                    src="/videos/how-to-use.mp4"
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    style={{
-                      display:"block",
-                      width:"100%",
-                      maxHeight:"min(72vh, 680px)",
-                      borderRadius:"12px",
-                      background:"#000",
-                      objectFit:"contain",
-                    }}
-                  />
-                </div>
-              )}
+              <a
+                href="https://youtu.be/mgFznzZRvkA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="about-how-to-link"
+              >
+                How to Use?
+              </a>
             </aside>
           </div>
         </section>
