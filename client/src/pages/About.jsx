@@ -353,11 +353,11 @@ export default function About() {
               width:"100%",
               maxWidth:"900px",
               justifySelf:"center",
-              padding:"1rem",
-              border:`1px solid ${tk.surfaceBorder}`,
-              borderRadius:"18px",
-              background:tk.surface,
-              boxShadow:tk.isDark ? "0 18px 48px rgba(0,0,0,.35)" : "0 10px 36px rgba(0,0,0,.06)",
+              padding:0,
+              border:0,
+              borderRadius:0,
+              background:"transparent",
+              boxShadow:"none",
             }}>
               <h2 style={{
                 fontFamily:"'DM Serif Display', Georgia, serif",
