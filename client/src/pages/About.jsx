@@ -112,6 +112,12 @@ export default function About() {
         }
 
 
+        .about-layout { width:100%; }
+        @media (max-width: 850px) {
+          .about-layout { grid-template-columns:1fr !important; }
+          .about-layout aside { position:static !important; }
+        }
+
         .feature-grid {
           transition: all .3s ease;
         }
@@ -228,24 +234,25 @@ export default function About() {
           alignItems:"center", justifyContent:"center",
           padding:"7rem 1.5rem 5rem",
         }}>
-          <div style={{
-            width:"100%", maxWidth:"660px",
+          <div className="about-layout" style={{
+            width:"100%",
+            maxWidth:"1240px",
             margin:"0 auto",
-            display:"flex", flexDirection:"column",
-            alignItems:"center", textAlign:"center",
-            gap:"1.5rem",
+            display:"grid",
+            gridTemplateColumns:"minmax(0, 1.12fr) minmax(360px, 0.88fr)",
+            alignItems:"start",
+            gap:"clamp(2rem, 5vw, 4.5rem)",
+            textAlign:"left",
           }}>
-
-            {/* H1 */}
-            <h1 className="sr d1" style={{
-              fontFamily:"'DM Serif Display', Georgia, serif",
-              fontWeight:700, color:tk.textPrimary,
-              fontSize:"clamp(2rem, 5vw, 3rem)",
-              lineHeight:1.05, letterSpacing:"-0.035em",
-              margin:0,
-            }}>About JURIbrief</h1>
-
-            {/* About content — typography on the page, without separate cards */}
+            <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:"1.5rem"}}>
+              <h1 className="sr d1" style={{
+                fontFamily:"'DM Serif Display', Georgia, serif",
+                fontWeight:700, color:tk.textPrimary,
+                fontSize:"clamp(2rem, 5vw, 3rem)",
+                lineHeight:1.05, letterSpacing:"-0.035em",
+                margin:0,
+              }}>About JURIbrief</h1>
+                          {/* About content — typography on the page, without separate cards */}
             <div className="sr d2" style={{
               width:"100%",
               display:"flex",
@@ -339,120 +346,39 @@ export default function About() {
                 </p>
               </section>
             </div>
-
-            {/* How to Use */}
-            <div
-              className="sr d4"
-              onClick={(e)=>{
-                const box=e.currentTarget;
-                const body=box.querySelector(".how-to-use-body");
-                if (!body || body.style.maxHeight === "0px" || !body.style.maxHeight) return;
-                if (e.target.closest("button")) return;
-                body.style.maxHeight="0px";
-                body.style.paddingTop="0px";
-                body.style.paddingBottom="0px";
-                const button=box.querySelector("button");
-                if (button) button.setAttribute("aria-expanded","false");
-              }}
-              style={{
-                width:"100%",
-                border:`1px solid ${tk.surfaceBorder}`,
-              borderRadius:"18px",
-              overflow:"hidden",
-              background:tk.surface,
-              boxShadow: tk.isDark
-                ? "0 18px 48px rgba(0,0,0,.35)"
-                : "0 10px 36px rgba(0,0,0,.06)",
-              textAlign:"left",
-            }}>
-              <button
-                type="button"
-                onClick={(e)=>{
-                  const box=e.currentTarget.parentElement;
-                  const body=box.querySelector(".how-to-use-body");
-                  const open=body.style.maxHeight && body.style.maxHeight !== "0px";
-                  body.style.paddingTop=open ? "0px" : "0.25rem";
-                  body.style.paddingBottom=open ? "0px" : "3rem";
-                  body.style.maxHeight=open ? "0px" : "none";
-                  e.currentTarget.setAttribute("aria-expanded", String(!open));
-                }}
-                aria-expanded="false"
-                style={{
-                  width:"100%",
-                  border:0,
-                  background:"transparent",
-                  display:"flex",
-                  alignItems:"center",
-                  justifyContent:"space-between",
-                  gap:"1rem",
-                  padding:"1.4rem 1.5rem",
-                  cursor:"pointer",
-                  textAlign:"left",
-                }}
-              >
-                <div style={{display:"flex",alignItems:"center",gap:"0.7rem"}}>
-                  <span style={{
-                    width:"4px",
-                    height:"25px",
-                    borderRadius:"999px",
-                    background:tk.gold,
-                    display:"block",
-                  }}/>
-                  <span style={{
-                    fontFamily:"'DM Serif Display', Georgia, serif",
-                    fontSize:"1.2rem",
-                    fontWeight:700,
-                    color:tk.textPrimary,
-                  }}>
-                    How to Use
-                  </span>
-                </div>
-
-                <span style={{
-                  fontFamily:"'Roboto Serif', Georgia, serif",
-                  fontSize:"0.7rem",
-                  color:"#ffffff",
-                  opacity:0.8,
-                  letterSpacing:"0.08em",
-                  textTransform:"uppercase",
-                  animation:"howToBlink 1.4s ease-in-out infinite",
-                  whiteSpace:"nowrap",
-                }}>
-                  Click to expand
-                </span>
-              </button>
-
-              <div
-                className="how-to-use-body"
-                style={{
-                  maxHeight:"0px",
-                  overflow:"hidden",
-                  transition:"max-height .45s ease, padding .35s ease",
-                  padding:"0 1.5rem 0",
-                }}
-              >
-                <div style={{
-                  borderTop:`1px solid ${tk.divider}`,
-                  paddingTop:"1.4rem",
-                }}>
-                  <video
-                    src="/videos/how-to-use.mp4"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    style={{
-                      display:"block",
-                      width:"100%",
-                      maxHeight:" min(70vh, 620px)",
-                      borderRadius:"14px",
-                      background:"#000",
-                      objectFit:"contain",
-                    }}
-                  />
-                </div>
-              </div>
             </div>
-
+            <aside className="sr d4" style={{
+              minWidth:0,
+              position:"sticky",
+              top:"6rem",
+              padding:"1rem",
+              border:`1px solid ${tk.surfaceBorder}`,
+              borderRadius:"18px",
+              background:tk.surface,
+              boxShadow:tk.isDark ? "0 18px 48px rgba(0,0,0,.35)" : "0 10px 36px rgba(0,0,0,.06)",
+            }}>
+              <h2 style={{
+                fontFamily:"'DM Serif Display', Georgia, serif",
+                fontSize:"1.35rem",
+                color:tk.textPrimary,
+                margin:"0 0 1rem",
+              }}>How to Use</h2>
+              <video
+                src="/videos/how-to-use.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                style={{
+                  display:"block",
+                  width:"100%",
+                  maxHeight:"min(72vh, 680px)",
+                  borderRadius:"12px",
+                  background:"#000",
+                  objectFit:"contain",
+                }}
+              />
+            </aside>
+          </div>
           </div>
         </section>
       </main>
