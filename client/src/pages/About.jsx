@@ -359,12 +359,6 @@ export default function About() {
               background:"transparent",
               boxShadow:"none",
             }}>
-              <h2 style={{
-                fontFamily:"'DM Serif Display', Georgia, serif",
-                fontSize:"1.35rem",
-                color:tk.textPrimary,
-                margin:"0 0 1rem",
-              }}>How to Use</h2>
               <video
                 src="/videos/how-to-use.mp4"
                 controls
