@@ -379,7 +379,6 @@ export default function About() {
               />
             </aside>
           </div>
-          </div>
         </section>
       </main>
     </>
