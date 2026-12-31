@@ -245,12 +245,6 @@ export default function About() {
               margin:0,
             }}>About JURIbrief</h1>
 
-            {/* Gold rule */}
-            <div className="sr" style={{
-              width:"48px", height:"1px",
-              background:`linear-gradient(90deg, transparent, ${tk.gold}, transparent)`,
-            }}/>
-
             {/* About content — typography on the page, without separate cards */}
             <div className="sr d2" style={{
               width:"100%",
