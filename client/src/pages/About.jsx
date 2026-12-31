@@ -250,7 +250,7 @@ export default function About() {
                 fontWeight:700, color:tk.textPrimary,
                 fontSize:"clamp(2rem, 5vw, 3rem)",
                 lineHeight:1.05, letterSpacing:"-0.035em",
-                margin:0,
+                margin:0, textAlign:"center",
               }}>About JURIbrief</h1>
                           {/* About content — typography on the page, without separate cards */}
             <div className="sr d2" style={{
