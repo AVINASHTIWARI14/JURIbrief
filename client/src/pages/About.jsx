@@ -259,31 +259,6 @@ export default function About() {
               gap:"2.5rem",
               textAlign:"left",
             }}>
-              <div style={{
-                display:"grid",
-                gridTemplateColumns:"repeat(3, minmax(0, 1fr))",
-                gap:"1.5rem",
-              }}>
-                {advantages.map((a)=>(
-                  <div key={a.label} style={{ minWidth:0 }}>
-                    <h2 style={{
-                      fontFamily:"'DM Serif Display', Georgia, serif",
-                      fontSize:"1.2rem",
-                      lineHeight:1.3,
-                      color:tk.textPrimary,
-                      margin:"0 0 0.55rem",
-                    }}>{a.label}</h2>
-                    <p style={{
-                      fontFamily:"'Roboto Serif', Georgia, serif",
-                      fontSize:"0.92rem",
-                      lineHeight:1.7,
-                      color:tk.textSecondary,
-                      margin:0,
-                    }}>{a.desc}</p>
-                  </div>
-                ))}
-              </div>
-
               <section style={{ display:"flex", flexDirection:"column", gap:"1.15rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
