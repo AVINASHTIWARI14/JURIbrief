@@ -572,6 +572,8 @@ export default function Header() {
               onMouseEnter={(e)=>{e.currentTarget.style.opacity=".78"}}
               onMouseLeave={(e)=>{e.currentTarget.style.opacity="1"}}
             >
+              Login
+            </Link>
           )}
 
           {/* GitHub Star */}
