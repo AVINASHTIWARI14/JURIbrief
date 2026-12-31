@@ -347,13 +347,12 @@ export default function About() {
               </section>
             </div>
             </div>
-            <aside className="sr d4 about-video-wrap" style={{
+            <aside className="sr d4" style={{
               minWidth:0,
-              position:"relative",
-              width:"100vw",
-              maxWidth:"none",
-              left:"50%",
-              transform:"translateX(-50%)",
+              position:"static",
+              width:"100%",
+              maxWidth:"900px",
+              justifySelf:"center",
               padding:0,
               border:0,
               borderRadius:0,
@@ -368,12 +367,10 @@ export default function About() {
                 style={{
                   display:"block",
                   width:"100%",
-                  maxHeight:"min(82vh, 900px)",
-                  borderRadius:0,
+                  maxHeight:"min(72vh, 680px)",
+                  borderRadius:"12px",
                   background:"#000",
                   objectFit:"contain",
-                  WebkitMaskImage:"linear-gradient(to bottom, transparent 0%, black 16%)",
-                  maskImage:"linear-gradient(to bottom, transparent 0%, black 16%)",
                 }}
               />
             </aside>
