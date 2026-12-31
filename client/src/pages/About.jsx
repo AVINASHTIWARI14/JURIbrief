@@ -60,7 +60,8 @@ export default function About() {
           font-family:"'DM Serif Display', Georgia, serif";
           font-size:clamp(1.8rem, 3.2vw, 2.5rem);
           font-style:italic;
-          font-weight:600;
+          font-weight:700;
+          -webkit-text-stroke:.35px #d6ad4b;
           letter-spacing:-.02em;
           background:linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b);
           background-size:300% 300%;
