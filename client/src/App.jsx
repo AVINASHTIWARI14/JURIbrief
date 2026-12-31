@@ -574,43 +574,6 @@ function SmartBookBtn({ onOpen }) {
   );
 }
 
-function JusticeHologramLoader() {
-  return (
-    <>
-      <style>{`
-        @keyframes juriLoaderSpin { to { transform: rotate(360deg); } }
-        @keyframes juriLoaderPulse {
-          0%, 100% { opacity: .55; transform: scale(.94); }
-          50% { opacity: 1; transform: scale(1.04); }
-        }
-        .juri-loader-backdrop {
-          position: fixed; inset: 0; z-index: 20000;
-          display: grid; place-items: center;
-          background: rgba(12, 12, 12, .16);
-          -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-          animation: juriLoaderFade .15s ease-out both;
-        }
-        @keyframes juriLoaderFade { from { opacity: 0; } to { opacity: 1; } }
-        .juri-loader-ring {
-          width: 54px; height: 54px; border-radius: 50%;
-          border: 3px solid rgba(201,168,76,.18);
-          border-top-color: #c9a84c;
-          border-right-color: #a07830;
-          box-shadow: 0 0 22px rgba(201,168,76,.18);
-          animation: juriLoaderSpin .8s linear infinite, juriLoaderPulse 1.4s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .juri-loader-ring { animation-duration: 2s, 2s; }
-        }
-      `}</style>
-      <div className="juri-loader-backdrop" role="status" aria-label="Loading">
-        <div className="juri-loader-ring" />
-      </div>
-    </>
-  );
-}
-
 function AppShell() {
   const { theme } = useTheme();
   const tokens = useTokens();
@@ -619,26 +582,6 @@ function AppShell() {
   const [chatOpen, setChatOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
   const [rightsNotice, setRightsNotice] = useState(false);
-  const [justiceLoading, setJusticeLoading] = useState(false);
-  const loaderTimer = useRef(null);
-
-  useEffect(() => {
-    const showJusticeLoader = (event) => {
-      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-      const control = target?.closest('button, a, [role="button"], [role="menuitem"], [role="tab"]');
-      if (!control || control.hasAttribute("data-no-loader") || control.disabled || control.getAttribute("aria-disabled") === "true") return;
-      setJusticeLoading(true);
-      if (loaderTimer.current) window.clearTimeout(loaderTimer.current);
-      loaderTimer.current = window.setTimeout(() => setJusticeLoading(false), 950);
-    };
-    document.addEventListener("click", showJusticeLoader);
-    return () => {
-      document.removeEventListener("click", showJusticeLoader);
-      if (loaderTimer.current) window.clearTimeout(loaderTimer.current);
-    };
-  }, []);
-
-
   useEffect(() => {
     const openRights = () => setBookOpen(true);
     window.addEventListener("juri:open-rights", openRights);
@@ -773,7 +716,6 @@ function AppShell() {
         />
       )}
 
-      {justiceLoading && <JusticeHologramLoader />}
     </div>
   );
 }
