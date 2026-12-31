@@ -53,6 +53,14 @@ export default function Header() {
     : (tk.isDark ? "rgba(10,10,10,0.80)" : "rgba(185,178,165,0.88)");
 
   const responsiveStyles = `
+    @keyframes headerLoginColor {
+      0% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); }
+      50% { background-position: 100% 50%; box-shadow: 0 7px 24px rgba(201,145,45,.38); }
+      100% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .juri-login-button { animation: none !important; background-position: 50% 50% !important; }
+    }
     .juri-header-inner {
       box-sizing: border-box;
       width: 100%;
@@ -562,15 +570,20 @@ export default function Header() {
             </div>
           ) : (
             <Link
+              className="juri-login-button"
               to="/auth"
               style={{
                 fontFamily:"'Roboto Serif', Georgia, serif",fontSize:"0.9375rem",
-                fontWeight:600,background:tk.btnBg,color:tk.btnText,
+                fontWeight:600,
+                background:"linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b)",
+                backgroundSize:"300% 300%",color:"#211a0b",
                 padding:"0.4rem 1.125rem",borderRadius:"8px",textDecoration:"none",
-                letterSpacing:"0.04em",transition:"opacity .2s"
+                letterSpacing:"0.04em",boxShadow:"0 5px 18px rgba(201,168,76,.20)",
+                animation:"headerLoginColor 4s ease-in-out infinite",
+                transition:"transform .2s ease, filter .2s ease"
               }}
-              onMouseEnter={(e)=>{e.currentTarget.style.opacity=".78"}}
-              onMouseLeave={(e)=>{e.currentTarget.style.opacity="1"}}
+              onMouseEnter={(e)=>{e.currentTarget.style.filter="brightness(1.08) saturate(1.12)";e.currentTarget.style.transform="translateY(-1px)"}}
+              onMouseLeave={(e)=>{e.currentTarget.style.filter="none";e.currentTarget.style.transform="translateY(0)"}}
             >
               Login
             </Link>
