@@ -171,8 +171,11 @@ export default function AuthPages() {
       style={{
         width: "100%", padding: "0.9rem", borderRadius: "12px", border: "none",
         cursor: disabled ? "not-allowed" : "pointer",
-        background: disabled ? tk.textMuted : (tk.isDark ? "#c9a84c" : "#1a160c"),
-        color: tk.isDark ? "#0e0e0f" : "#f9f7f4",
+        background: disabled ? tk.textMuted : "linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b)",
+        backgroundSize: "300% 300%",
+        color: "#211a0b",
+        boxShadow: disabled ? "none" : "0 5px 18px rgba(201,168,76,.20)",
+        animation: disabled ? "none" : "authButtonColor 4s ease-in-out infinite",
         fontFamily: "'Roboto Serif', Georgia, serif",
         fontSize: "1.0625rem", fontWeight: 700, letterSpacing: "0.06em",
         transition: "opacity 0.2s",
@@ -228,6 +231,8 @@ export default function AuthPages() {
       <div style={cardStyle}>
         <style>{`
           @keyframes authIn { from{opacity:0;transform:translateY(20px) scale(.98)} to{opacity:1;transform:none} }
+          @keyframes authButtonColor { 0% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); } 50% { background-position: 100% 50%; box-shadow: 0 7px 24px rgba(201,145,45,.38); } 100% { background-position: 0% 50%; box-shadow: 0 5px 18px rgba(201,168,76,.20); } }
+          @media (prefers-reduced-motion: reduce) { button { animation: none !important; } }
           @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
         `}</style>
 
