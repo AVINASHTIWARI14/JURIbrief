@@ -578,95 +578,34 @@ function JusticeHologramLoader() {
   return (
     <>
       <style>{`
-        @keyframes justiceBeamTilt {
-          0%, 100% { transform: translateX(-50%) rotate(-5deg); }
-          50% { transform: translateX(-50%) rotate(5deg); }
+        @keyframes juriLoaderSpin { to { transform: rotate(360deg); } }
+        @keyframes juriLoaderPulse {
+          0%, 100% { opacity: .55; transform: scale(.94); }
+          50% { opacity: 1; transform: scale(1.04); }
         }
-        @keyframes justiceLeftPan {
-          0%, 100% { transform: translateY(-10px); }
-          50% { transform: translateY(10px); }
-        }
-        @keyframes justiceRightPan {
-          0%, 100% { transform: translateY(10px); }
-          50% { transform: translateY(-10px); }
-        }
-        @keyframes justiceHoloPulse {
-          0%, 100% { opacity: .62; filter: drop-shadow(0 0 5px rgba(222,184,92,.45)); }
-          50% { opacity: 1; filter: drop-shadow(0 0 15px rgba(222,184,92,.9)); }
-        }
-        @keyframes justiceScan {
-          0% { transform: translateY(-58px); opacity: 0; }
-          20% { opacity: .8; }
-          80% { opacity: .8; }
-          100% { transform: translateY(58px); opacity: 0; }
-        }
-        .justice-loader-backdrop {
+        .juri-loader-backdrop {
           position: fixed; inset: 0; z-index: 20000;
           display: grid; place-items: center;
-          background: rgba(12, 12, 12, .20);
-          -webkit-backdrop-filter: blur(9px);
-          backdrop-filter: blur(9px);
-          animation: justiceBackdropIn .16s ease-out both;
+          background: rgba(12, 12, 12, .16);
+          -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+          animation: juriLoaderFade .15s ease-out both;
         }
-        @keyframes justiceBackdropIn { from { opacity: 0; } to { opacity: 1; } }
-        .justice-hologram {
-          position: relative; width: 190px; height: 172px;
-          display: grid; place-items: center;
-          color: #e5c477;
-          animation: justiceHoloPulse 1.8s ease-in-out infinite;
-        }
-        .justice-hologram svg { width: 180px; height: 150px; overflow: visible; }
-        .justice-beam { transform-origin: 90px 52px; animation: justiceBeamTilt 1.8s ease-in-out infinite; }
-        .justice-pan-left { animation: justiceLeftPan 1.8s ease-in-out infinite; }
-        .justice-pan-right { animation: justiceRightPan 1.8s ease-in-out infinite; }
-        .justice-scanline {
-          position: absolute; left: 20%; right: 20%; top: 50%;
-          height: 1px; background: rgba(255,232,166,.9);
-          box-shadow: 0 0 12px 3px rgba(224,184,92,.45);
-          animation: justiceScan 1.8s linear infinite;
-          pointer-events: none;
-        }
-        .justice-loader-label {
-          margin-top: -2px; color: #c6a65c;
-          font: 600 11px/1.4 'Roboto Serif', Georgia, serif;
-          letter-spacing: .24em; text-transform: uppercase;
-          text-shadow: 0 0 12px rgba(201,168,76,.35);
+        @keyframes juriLoaderFade { from { opacity: 0; } to { opacity: 1; } }
+        .juri-loader-ring {
+          width: 54px; height: 54px; border-radius: 50%;
+          border: 3px solid rgba(201,168,76,.18);
+          border-top-color: #c9a84c;
+          border-right-color: #a07830;
+          box-shadow: 0 0 22px rgba(201,168,76,.18);
+          animation: juriLoaderSpin .8s linear infinite, juriLoaderPulse 1.4s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-          .justice-beam, .justice-pan-left, .justice-pan-right, .justice-hologram, .justice-scanline { animation-duration: 4s; }
+          .juri-loader-ring { animation-duration: 2s, 2s; }
         }
       `}</style>
-      <div className="justice-loader-backdrop" role="status" aria-live="polite" aria-label="Loading">
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-          <div className="justice-hologram">
-            <svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="justiceHoloGold" x1="20" y1="10" x2="160" y2="140" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#FFF0B7"/><stop offset=".5" stopColor="#D7B45E"/><stop offset="1" stopColor="#8D6A2D"/>
-                </linearGradient>
-              </defs>
-              <g stroke="url(#justiceHoloGold)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M90 17 V119 M65 132 H115 M74 119 H106" opacity=".9"/>
-                <path d="M42 38 H138" opacity=".45"/>
-                <g className="justice-beam">
-                  <path d="M90 22 L90 52 M39 38 L141 38" strokeWidth="3"/>
-                  <circle cx="90" cy="38" r="5" fill="#E8CC83"/>
-                  <g className="justice-pan-left">
-                    <path d="M39 38 L22 78 M39 38 L56 78 M16 78 Q39 91 62 78" />
-                    <path d="M20 79 Q39 89 58 79" opacity=".35"/>
-                  </g>
-                  <g className="justice-pan-right">
-                    <path d="M141 38 L124 78 M141 38 L158 78 M118 78 Q141 91 164 78" />
-                    <path d="M122 79 Q141 89 160 79" opacity=".35"/>
-                  </g>
-                </g>
-                <path d="M58 140 H122" opacity=".55"/>
-              </g>
-            </svg>
-            <div className="justice-scanline" />
-          </div>
-          <div className="justice-loader-label">JURIbrief · Processing</div>
-        </div>
+      <div className="juri-loader-backdrop" role="status" aria-label="Loading">
+        <div className="juri-loader-ring" />
       </div>
     </>
   );
