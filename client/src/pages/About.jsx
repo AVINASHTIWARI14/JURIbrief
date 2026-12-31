@@ -240,7 +240,7 @@ export default function About() {
             <h1 className="sr d1" style={{
               fontFamily:"'DM Serif Display', Georgia, serif",
               fontWeight:700, color:tk.textPrimary,
-              fontSize:"clamp(2.75rem, 6vw, 4.25rem)",
+              fontSize:"clamp(2rem, 5vw, 3rem)",
               lineHeight:1.05, letterSpacing:"-0.035em",
               margin:0,
             }}>About JURIbrief</h1>
@@ -262,13 +262,13 @@ export default function About() {
               <section style={{ display:"flex", flexDirection:"column", gap:"1.15rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
-                  fontSize:"1.65rem",
+                  fontSize:"1.2rem",
                   color:tk.textPrimary,
                   margin:0,
                 }}>More Tools, One Workspace</h2>
                 <p style={{
                   fontFamily:"'Roboto Serif', Georgia, serif",
-                  fontSize:"1rem",
+                  fontSize:"0.92rem",
                   lineHeight:1.8,
                   color:tk.textSecondary,
                   margin:0,
@@ -292,14 +292,14 @@ export default function About() {
                     }}>
                       <h3 style={{
                         fontFamily:"'Roboto Serif', Georgia, serif",
-                        fontSize:"0.95rem",
+                        fontSize:"0.92rem",
                         fontWeight:700,
                         color:tk.textPrimary,
                         margin:0,
                       }}>{item.title}</h3>
                       <p style={{
                         fontFamily:"'Roboto Serif', Georgia, serif",
-                        fontSize:"0.9rem",
+                        fontSize:"0.92rem",
                         lineHeight:1.65,
                         color:tk.textSecondary,
                         margin:0,
@@ -312,13 +312,13 @@ export default function About() {
               <section style={{ display:"flex", flexDirection:"column", gap:"0.65rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
-                  fontSize:"1.65rem",
+                  fontSize:"1.2rem",
                   color:tk.textPrimary,
                   margin:0,
                 }}>Know Your Rights</h2>
                 <p style={{
                   fontFamily:"'Roboto Serif', Georgia, serif",
-                  fontSize:"1rem",
+                  fontSize:"0.92rem",
                   lineHeight:1.8,
                   color:tk.textSecondary,
                   margin:0,
@@ -330,13 +330,13 @@ export default function About() {
               <section style={{ display:"flex", flexDirection:"column", gap:"0.65rem" }}>
                 <h2 style={{
                   fontFamily:"'DM Serif Display', Georgia, serif",
-                  fontSize:"1.65rem",
+                  fontSize:"1.2rem",
                   color:tk.textPrimary,
                   margin:0,
                 }}>Responsible AI Use</h2>
                 <p style={{
                   fontFamily:"'Roboto Serif', Georgia, serif",
-                  fontSize:"1rem",
+                  fontSize:"0.92rem",
                   lineHeight:1.8,
                   color:tk.textSecondary,
                   margin:0,
@@ -406,7 +406,7 @@ export default function About() {
                   }}/>
                   <span style={{
                     fontFamily:"'DM Serif Display', Georgia, serif",
-                    fontSize:"1.4rem",
+                    fontSize:"1.2rem",
                     fontWeight:700,
                     color:tk.textPrimary,
                   }}>
@@ -446,7 +446,7 @@ export default function About() {
                 }}>
                   <p style={{
                     fontFamily:"'Roboto Serif', Georgia, serif",
-                    fontSize:"1rem",
+                    fontSize:"0.92rem",
                     lineHeight:1.7,
                     color:tk.textSecondary,
                     margin:0,
@@ -480,7 +480,7 @@ export default function About() {
                       <div>
                         <h3 style={{
                           fontFamily:"'DM Serif Display', Georgia, serif",
-                          fontSize:"1.15rem",
+                          fontSize:"1.2rem",
                           color:tk.isDark ? "#f4f0e6" : "#171717",
                           margin:0,
                         }}>
@@ -559,7 +559,7 @@ export default function About() {
                           </div>
                           <h4 style={{
                             fontFamily:"'Roboto Serif', Georgia, serif",
-                            fontSize:"0.98rem",
+                            fontSize:"0.92rem",
                             lineHeight:1.35,
                             fontWeight:700,
                             color:tk.isDark ? "#f4f0e6" : "#171717",
@@ -569,7 +569,7 @@ export default function About() {
                           </h4>
                           <p style={{
                             fontFamily:"'Roboto Serif', Georgia, serif",
-                            fontSize:"0.86rem",
+                            fontSize:"0.92rem",
                             lineHeight:1.6,
                             color:tk.isDark ? "#cfcfcf" : "#4a4742",
                             margin:0,
@@ -631,7 +631,7 @@ export default function About() {
                     }}>
                       <span style={{
                         fontFamily:"'DM Serif Display', Georgia, serif",
-                        fontSize:"1rem",
+                        fontSize:"0.92rem",
                         fontWeight:700,
                         color:tk.gold,
                         paddingTop:"0.1rem",
@@ -642,7 +642,7 @@ export default function About() {
                       <div>
                         <h3 style={{
                           fontFamily:"'Roboto Serif', Georgia, serif",
-                          fontSize:"0.98rem",
+                          fontSize:"0.92rem",
                           fontWeight:700,
                           color:tk.textPrimary,
                           margin:"0 0 0.3rem",
@@ -651,7 +651,7 @@ export default function About() {
                         </h3>
                         <p style={{
                           fontFamily:"'Roboto Serif', Georgia, serif",
-                          fontSize:"0.9rem",
+                          fontSize:"0.92rem",
                           lineHeight:1.6,
                           color:tk.textSecondary,
                           margin:0,
