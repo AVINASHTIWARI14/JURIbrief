@@ -239,7 +239,7 @@ export default function About() {
             maxWidth:"1240px",
             margin:"0 auto",
             display:"grid",
-            gridTemplateColumns:"minmax(0, 1.12fr) minmax(360px, 0.88fr)",
+            gridTemplateColumns:"minmax(0, 1fr)",
             alignItems:"start",
             gap:"clamp(2rem, 5vw, 4.5rem)",
             textAlign:"left",
@@ -349,8 +349,10 @@ export default function About() {
             </div>
             <aside className="sr d4" style={{
               minWidth:0,
-              position:"sticky",
-              top:"6rem",
+              position:"static",
+              width:"100%",
+              maxWidth:"900px",
+              justifySelf:"center",
               padding:"1rem",
               border:`1px solid ${tk.surfaceBorder}`,
               borderRadius:"18px",
