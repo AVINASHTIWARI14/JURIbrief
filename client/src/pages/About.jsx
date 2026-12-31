@@ -49,6 +49,40 @@ export default function About() {
     <>
       <style>{`
         @keyframes tutorialExpand { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+        @keyframes aboutHowToShimmer {
+          0% { background-position:0% 50%; }
+          50% { background-position:100% 50%; }
+          100% { background-position:0% 50%; }
+        }
+        .about-how-to-link {
+          display:inline-block;
+          cursor:pointer;
+          font-family:"'Roboto Serif', Georgia, serif";
+          font-size:clamp(1.35rem, 2.4vw, 1.8rem);
+          font-weight:600;
+          letter-spacing:.04em;
+          background:linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b);
+          background-size:300% 300%;
+          -webkit-background-clip:text;
+          background-clip:text;
+          color:transparent;
+          animation:aboutHowToShimmer 4s ease-in-out infinite;
+          text-decoration:none;
+          transition:filter .25s ease, transform .25s ease;
+          filter:drop-shadow(0 2px 8px rgba(201,168,76,.16));
+        }
+        .about-how-to-link:hover {
+          filter:brightness(1.12) saturate(1.15) drop-shadow(0 3px 12px rgba(201,168,76,.35));
+          transform:translateY(-1px);
+        }
+        .about-how-to-link:focus-visible {
+          outline:2px solid rgb(193,163,98);
+          outline-offset:5px;
+          border-radius:3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-how-to-link { animation:none; background-position:50% 50%; }
+        }
         .sr { opacity:0; transform:translateY(30px);
           transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
         .sr.sr-on { opacity:1; transform:translateY(0); }
@@ -373,17 +407,7 @@ export default function About() {
                       setShowTutorial(true);
                     }
                   }}
-                  style={{
-                    display:"inline-block",
-                    cursor:"pointer",
-                    color:tk.textPrimary,
-                    fontFamily:"'Roboto Serif', Georgia, serif",
-                    fontSize:"1rem",
-                    textDecoration:"underline",
-                    textUnderlineOffset:"5px",
-                    textDecorationColor:"rgba(193,163,98,.75)",
-                    transition:"color .25s ease, opacity .25s ease",
-                  }}
+                  className="about-how-to-link"
                 >
                   How to Use?
                 </span>
