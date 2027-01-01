@@ -47,42 +47,6 @@ export default function About() {
   return (
     <>
       <style>{`
-        @keyframes aboutHowToShimmer {
-          0% { background-position:0% 50%; }
-          50% { background-position:100% 50%; }
-          100% { background-position:0% 50%; }
-        }
-        .about-how-to-link {
-          display:inline-block;
-          cursor:pointer;
-          font-family:'DM Serif Display', Georgia, serif;
-          font-size:clamp(1.8rem, 3.2vw, 2.5rem);
-          font-style:italic;
-          font-weight:700;
-          -webkit-text-stroke:.65px currentColor;
-          letter-spacing:-.02em;
-          background:linear-gradient(115deg, #d6ad4b, #f4d77d, #bd8730, #f0ce69, #d6ad4b);
-          background-size:300% 300%;
-          -webkit-background-clip:text;
-          background-clip:text;
-          color:transparent;
-          animation:aboutHowToShimmer 4s ease-in-out infinite;
-          text-decoration:none;
-          transition:filter .25s ease, transform .25s ease;
-          filter:drop-shadow(0 2px 8px rgba(201,168,76,.16));
-        }
-        .about-how-to-link:hover {
-          filter:brightness(1.12) saturate(1.15) drop-shadow(0 3px 12px rgba(201,168,76,.35));
-          transform:translateY(-1px);
-        }
-        .about-how-to-link:focus-visible {
-          outline:2px solid rgb(193,163,98);
-          outline-offset:5px;
-          border-radius:3px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .about-how-to-link { animation:none; background-position:50% 50%; }
-        }
         .sr { opacity:0; transform:translateY(30px);
           transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
         .sr.sr-on { opacity:1; transform:translateY(0); }
@@ -383,28 +347,6 @@ export default function About() {
               </section>
             </div>
             </div>
-            <aside className="sr d4" style={{
-              minWidth:0,
-              position:"static",
-              width:"100%",
-              maxWidth:"900px",
-              justifySelf:"center",
-              padding:0,
-              border:0,
-              borderRadius:0,
-              background:"transparent",
-              boxShadow:"none",
-              textAlign:"center",
-            }}>
-              <a
-                href="https://youtu.be/mgFznzZRvkA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="about-how-to-link"
-              >
-                How to Use?
-              </a>
-            </aside>
           </div>
         </section>
       </main>
